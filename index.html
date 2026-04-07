@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mejoramiento Competencias Genéricas - Departamento CB y SH</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style type="text/tailwindcss">
+        @layer base {
+            :root {
+                --primary: #1e3a8a;
+                --secondary: #3b82f6;
+                --accent: #f59e0b;
+                --success: #10b981;
+                --warning: #f59e0b;
+                --bg-warm: #fefce8;
+            }
+            body {
+                font-family: 'Inter', sans-serif;
+                background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            }
+            h1, h2, h3, h4 {
+                font-family: 'Montserrat', sans-serif;
+            }
+        }
+        @layer components {
+            .slide {
+                min-height: 100vh;
+                display: none;
+                opacity: 0;
+                transition: opacity 0.6s ease-in-out;
+            }
+            .slide.active {
+                display: flex;
+                opacity: 1;
+            }
+            .glass-card {
+                background: rgba(255, 255, 255, 0.9);
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.5);
+                box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+            }
+            .progress-bar {
+                background: linear-gradient(90deg, var(--secondary) 0%, var(--primary) 100%);
+                transition: width 1.5s ease-out;
+            }
+            .pillar-card {
+                transition: all 0.3s ease;
+            }
+            .pillar-card:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            }
+            .metric-number {
+                background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+            .timeline-item::before {
+                content: '';
+                position: absolute;
+                left: -8px;
+                top: 0;
+                width: 16px;
+                height: 16px;
+                border-radius: 50%;
+                background: var(--secondary);
+                border: 3px solid white;
+                box-shadow: 0 0 0 3px var(--secondary);
+            }
+            .nav-dot {
+                transition: all 0.3s ease;
+            }
+            .nav-dot.active {
+                background: var(--primary);
+                transform: scale(1.3);
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 overflow-hidden">
+
+    <!-- Navegación Lateral -->
+    <nav class="fixed right-6 top-1/2 transform -translate-y-1/2 z-50 flex flex-col gap-3">
+        <button onclick="goToSlide(0)" class="nav-dot w-3 h-3 rounded-full bg-slate-300 hover:bg-blue-500 transition-all" title="Portada"></button>
+        <button onclick="goToSlide(1)" class="nav-dot w-3 h-3 rounded-full bg-slate-300 hover:bg-blue-500 transition-all" title="Objetivo Estratégico"></button>
+        <button onclick="goToSlide(2)" class="nav-dot w-3 h-3 rounded-full bg-slate-300 hover:bg-blue-500 transition-all" title="OKRs 2026"></button>
+        <button onclick="goToSlide(3)" class="nav-dot w-3 h-3 rounded-full bg-slate-300 hover:bg-blue-500 transition-all" title="Tres Ejes"></button>
+        <button onclick="goToSlide(4)" class="nav-dot w-3 h-3 rounded-full bg-slate-300 hover:bg-blue-500 transition-all" title="Nivelación Académica"></button>
+        <button onclick="goToSlide(5)" class="nav-dot w-3 h-3 rounded-full bg-slate-300 hover:bg-blue-500 transition-all" title="Entrenamiento"></button>
+        <button onclick="goToSlide(6)" class="nav-dot w-3 h-3 rounded-full bg-slate-300 hover:bg-blue-500 transition-all" title="Capacitación"></button>
+        <button onclick="goToSlide(7)" class="nav-dot w-3 h-3 rounded-full bg-slate-300 hover:bg-blue-500 transition-all" title="Acompañamiento"></button>
+    </nav>
+
+    <!-- Controles -->
+    <div class="fixed bottom-8 left-1/2 transform -translate-x-1/2 z-50 flex gap-4">
+        <button onclick="prevSlide()" class="p-3 rounded-full bg-white shadow-lg hover:shadow-xl transition-all hover:scale-110">
+            <i data-lucide="chevron-left" class="w-6 h-6 text-slate-700"></i>
+        </button>
+        <span id="slide-counter" class="px-4 py-3 bg-white rounded-full shadow-lg font-semibold text-slate-700">1 / 8</span>
+        <button onclick="nextSlide()" class="p-3 rounded-full bg-white shadow-lg hover:shadow-xl transition-all hover:scale-110">
+            <i data-lucide="chevron-right" class="w-6 h-6 text-slate-700"></i>
+        </button>
+    </div>
+
+    <!-- SLIDE 1: PORTADA -->
+    <section class="slide active flex-col items-center justify-center p-8" id="slide-0">
+        <div class="absolute inset-0 bg-gradient-to-br from-blue-900 via-blue-800 to-slate-900"></div>
+        <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(255,255,255,0.1) 0%, transparent 50%);"></div>
+        
+        <div class="relative z-10 text-center max-w-5xl">
+            <div class="mb-6 inline-block px-6 py-2 bg-white/10 backdrop-blur-md rounded-full border border-white/20">
+                <span class="text-blue-200 font-medium tracking-wider text-sm">ABRIL 2026</span>
+            </div>
+            <h1 class="text-6xl md:text-7xl font-bold text-white mb-6 leading-tight">
+                Mejoramiento de<br/>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-300">Competencias Genéricas</span>
+            </h1>
+            <p class="text-2xl text-blue-100 mb-8 font-light">Acompañamiento Pedagógico y Fortalecimiento Institucional</p>
+            
+            <div class="flex items-center justify-center gap-4 mt-12">
+                <div class="glass-card px-8 py-4 rounded-2xl">
+                    <p class="text-sm text-slate-500 uppercase tracking-wider font-semibold">Departamento</p>
+                    <p class="text-xl font-bold text-slate-800">Ciencias Básicas y Sociohumanidades</p>
+                </div>
+                <div class="glass-card px-8 py-4 rounded-2xl">
+                    <p class="text-sm text-slate-500 uppercase tracking-wider font-semibold">Enfoque</p>
+                    <p class="text-xl font-bold text-slate-800">Pruebas Saber Pro - TyT</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-12 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i data-lucide="mouse" class="w-6 h-6 text-white/50"></i>
+        </div>
+    </section>
+
+    <!-- SLIDE 2: OBJETIVO ESTRATÉGICO -->
+    <section class="slide flex-col items-center justify-center p-8" id="slide-1">
+        <div class="max-w-6xl w-full">
+            <div class="mb-8">
+                <span class="text-blue-600 font-semibold tracking-wider text-sm uppercase">Eje Estratégico</span>
+                <h2 class="text-4xl font-bold text-slate-900 mt-2">Fortalecimiento de Capacidades y Excelencia Institucional</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass-card rounded-3xl p-8 border-l-4 border-blue-600">
+                    <div class="flex items-start gap-4 mb-6">
+                        <div class="p-3 bg-blue-100 rounded-xl">
+                            <i data-lucide="target" class="w-8 h-8 text-blue-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-900">Objetivo Principal</h3>
+                            <p class="text-slate-500">Líder: CB y SH</p>
+                        </div>
+                    </div>
+                    <p class="text-lg text-slate-700 leading-relaxed">
+                        Promover cultura de evaluación que contribuya al éxito académico y al mejoramiento de los resultados de las <strong>competencias genéricas y específicas</strong> basados en las pruebas Saber, mediante estrategias de fortalecimiento que generen el <span class="text-blue-600 font-semibold">valor agregado institucional</span>.
+                    </p>
+                </div>
+                
+                <div class="glass-card rounded-3xl p-8 bg-gradient-to-br from-amber-50 to-orange-50 border-l-4 border-amber-500">
+                    <div class="flex items-start gap-4 mb-6">
+                        <div class="p-3 bg-amber-100 rounded-xl">
+                            <i data-lucide="graduation-cap" class="w-8 h-8 text-amber-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-900">Impacto Estudiantil</h3>
+                            <p class="text-slate-500">Cobertura 2026</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-4 mt-4">
+                        <div class="text-center p-4 bg-white rounded-2xl shadow-sm">
+                            <p class="text-3xl font-bold metric-number">1,800</p>
+                            <p class="text-sm text-slate-600 mt-1">Saber T&T</p>
+                        </div>
+                        <div class="text-center p-4 bg-white rounded-2xl shadow-sm">
+                            <p class="text-3xl font-bold metric-number">1,900</p>
+                            <p class="text-sm text-slate-600 mt-1">Estudio Longitudinal</p>
+                        </div>
+                        <div class="text-center p-4 bg-white rounded-2xl shadow-sm">
+                            <p class="text-3xl font-bold metric-number">700</p>
+                            <p class="text-sm text-slate-600 mt-1">Saber Pro VIII</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 glass-card rounded-2xl p-6 flex items-center gap-6">
+                <i data-lucide="info" class="w-12 h-12 text-blue-600 flex-shrink-0"></i>
+                <div>
+                    <p class="font-semibold text-slate-900">Sistema de Medición Comparable</p>
+                    <p class="text-slate-600">Todas las evaluaciones se alinean con los estándares del <strong>ICFES</strong> para garantizar equivalencia con las Pruebas Saber oficiales.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 3: OKRs 2026 -->
+    <section class="slide flex-col items-center justify-center p-8" id="slide-2">
+        <div class="max-w-5xl w-full">
+            <div class="text-center mb-10">
+                <span class="inline-block px-4 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold mb-4">Metodología OKR</span>
+                <h2 class="text-4xl font-bold text-slate-900">Resultados Clave 2026</h2>
+                <p class="text-slate-600 mt-2">Objetivos medibles y ambiciosos para la transformación</p>
+            </div>
+            
+            <div class="space-y-6">
+                <!-- OKR 1 -->
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-sm">1</span>
+                            <h3 class="font-semibold text-lg">Aplicación de Pruebas Diagnósticas y Seguimiento</h3>
+                        </div>
+                        <span class="text-2xl font-bold text-blue-600">85%</span>
+                    </div>
+                    <div class="w-full bg-slate-200 rounded-full h-3 mb-2">
+                        <div class="progress-bar h-3 rounded-full" style="width: 85%"></div>
+                    </div>
+                    <p class="text-sm text-slate-500">Incluye modalidad virtual sujeto a presupuesto</p>
+                </div>
+                
+                <!-- OKR 2 -->
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold text-sm">2</span>
+                            <h3 class="font-semibold text-lg">Asistencia a Talleres Nivelatorios</h3>
+                        </div>
+                        <span class="text-2xl font-bold text-amber-600">70%</span>
+                    </div>
+                    <div class="w-full bg-slate-200 rounded-full h-3 mb-2">
+                        <div class="progress-bar h-3 rounded-full bg-amber-500" style="width: 70%; background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%)"></div>
+                    </div>
+                    <p class="text-sm text-slate-500">Mínimo 5 sesiones de 8 totales</p>
+                </div>
+                
+                <!-- OKR 3 -->
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold text-sm">3</span>
+                            <h3 class="font-semibold text-lg">Mejoramiento Nivel 1 y 2</h3>
+                        </div>
+                        <span class="text-2xl font-bold text-emerald-600">60%</span>
+                    </div>
+                    <div class="w-full bg-slate-200 rounded-full h-3 mb-2">
+                        <div class="progress-bar h-3 rounded-full bg-emerald-500" style="width: 60%; background: linear-gradient(90deg, #10b981 0%, #059669 100%)"></div>
+                    </div>
+                    <p class="text-sm text-slate-500">Estudiantes que suben de nivel con asistencia a TN</p>
+                </div>
+                
+                <!-- OKR 4 -->
+                <div class="glass-card rounded-2xl p-6 border-2 border-dashed border-slate-300">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-full bg-purple-500 text-white flex items-center justify-center font-bold text-sm">4</span>
+                            <h3 class="font-semibold text-lg">Entrenamiento a Prueba Real</h3>
+                        </div>
+                        <span class="text-2xl font-bold text-purple-600">10%</span>
+                    </div>
+                    <div class="w-full bg-slate-200 rounded-full h-3 mb-2">
+                        <div class="progress-bar h-3 rounded-full bg-purple-500" style="width: 10%; background: linear-gradient(90deg, #8b5cf6 0%, #7c3aed 100%)"></div>
+                    </div>
+                    <p class="text-sm text-slate-500">Con capacidad instalada actual</p>
+                </div>
+            </div>
+            
+            <div class="mt-6 flex items-center gap-3 text-sm text-slate-500">
+                <i data-lucide="users" class="w-4 h-4"></i>
+                <span>Meta adicional: 1 docente capacitado por programa</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 4: TRES EJES -->
+    <section class="slide flex-col items-center justify-center p-8" id="slide-3">
+        <div class="max-w-6xl w-full">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-slate-900 mb-4">Estrategia de Transformación</h2>
+                <p class="text-xl text-slate-600">Tres ejes de acción para el fortalecimiento institucional</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- EJE 1 -->
+                <div class="pillar-card glass-card rounded-3xl p-8 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-full -mr-16 -mt-16"></div>
+                    <div class="relative">
+                        <div class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-blue-600/30">
+                            <span class="text-3xl font-bold text-white">1</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-4">Nivelación Académica</h3>
+                        <ul class="space-y-3 text-slate-700">
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0"></i>
+                                <span>Pruebas Diagnósticas semana de inducción</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0"></i>
+                                <span>Ciclo de TN: 8 sesiones por área transversal</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0"></i>
+                                <span>Pruebas Seguimiento semana 14</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0"></i>
+                                <span>Informe de impacto semana 16</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- EJE 2 -->
+                <div class="pillar-card glass-card rounded-3xl p-8 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-amber-500/10 rounded-full -mr-16 -mt-16"></div>
+                    <div class="relative">
+                        <div class="w-16 h-16 bg-amber-500 rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-amber-500/30">
+                            <span class="text-3xl font-bold text-white">2</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-4">Entrenamiento Saber T&T y Pro</h3>
+                        <ul class="space-y-3 text-slate-700">
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-amber-600 mt-0.5 flex-shrink-0"></i>
+                                <span>Cápsulas en cursos Transversales</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-amber-600 mt-0.5 flex-shrink-0"></i>
+                                <span>Talleres de entrenamiento especializados</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-amber-600 mt-0.5 flex-shrink-0"></i>
+                                <span>Simulacros (sujeto a presupuesto)</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-amber-600 mt-0.5 flex-shrink-0"></i>
+                                <span>Sistema de medición comparable ICFES</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- EJE 3 -->
+                <div class="pillar-card glass-card rounded-3xl p-8 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-full -mr-16 -mt-16"></div>
+                    <div class="relative">
+                        <div class="w-16 h-16 bg-emerald-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-emerald-600/30">
+                            <span class="text-3xl font-bold text-white">3</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-4">Capacitación a Docentes</h3>
+                        <ul class="space-y-3 text-slate-700">
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-emerald-600 mt-0.5 flex-shrink-0"></i>
+                                <span>Talleres de formación pedagógica</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-emerald-600 mt-0.5 flex-shrink-0"></i>
+                                <span>Acompañamiento y seguimiento continuo</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-emerald-600 mt-0.5 flex-shrink-0"></i>
+                                <span>Cápsulas de actualización disciplinar</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-emerald-600 mt-0.5 flex-shrink-0"></i>
+                                <span>1 docente capacitado por programa</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 5: NIVELACIÓN - TIMELINE -->
+    <section class="slide flex-col items-center justify-center p-8" id="slide-4">
+        <div class="max-w-5xl w-full">
+            <div class="mb-10">
+                <span class="text-blue-600 font-semibold tracking-wider text-sm uppercase">Eje 1</span>
+                <h2 class="text-4xl font-bold text-slate-900 mt-2">Nivelación Académica</h2>
+                <p class="text-slate-600 mt-2">Cronograma de aplicación y seguimiento</p>
+            </div>
+            
+            <div class="relative">
+                <!-- Línea vertical -->
+                <div class="absolute left-0 top-0 bottom-0 w-0.5 bg-gradient-to-b from-blue-600 to-emerald-500 ml-6"></div>
+                
+                <div class="space-y-8">
+                    <div class="timeline-item relative pl-16">
+                        <div class="glass-card rounded-2xl p-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-xl font-bold text-slate-900">Pruebas Diagnósticas (PD)</h3>
+                                <span class="px-4 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold">Semana de Inducción</span>
+                            </div>
+                            <p class="text-slate-600">Evaluación inicial de competencias genéricas para identificar niveles de desempeño y establecer líneas base.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item relative pl-16">
+                        <div class="glass-card rounded-2xl p-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-xl font-bold text-slate-900">Ciclo de Talleres Nivelatorios (TN)</h3>
+                                <span class="px-4 py-1 bg-amber-100 text-amber-700 rounded-full text-sm font-semibold">8 Sesiones</span>
+                            </div>
+                            <p class="text-slate-600">Intervención sistemática por áreas transversales. Meta: 70% de asistencia (mínimo 5 sesiones).</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item relative pl-16">
+                        <div class="glass-card rounded-2xl p-6">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-xl font-bold text-slate-900">Pruebas de Seguimiento (PS)</h3>
+                                <span class="px-4 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-semibold">Semana 14</span>
+                            </div>
+                            <p class="text-slate-600">Medición de progreso y evaluación de impacto de las estrategias de nivelación implementadas.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item relative pl-16">
+                        <div class="glass-card rounded-2xl p-6 bg-gradient-to-r from-emerald-50 to-teal-50 border-emerald-200">
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-xl font-bold text-emerald-900">Informe de Impacto</h3>
+                                <span class="px-4 py-1 bg-emerald-100 text-emerald-700 rounded-full text-sm font-semibold">Semana 16</span>
+                            </div>
+                            <p class="text-emerald-800">Análisis de resultados y evidencias de mejoramiento en competencias genéricas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 6: ENTRENAMIENTO -->
+    <section class="slide flex-col items-center justify-center p-8" id="slide-5">
+        <div class="max-w-6xl w-full">
+            <div class="mb-10">
+                <span class="text-amber-600 font-semibold tracking-wider text-sm uppercase">Eje 2</span>
+                <h2 class="text-4xl font-bold text-slate-900 mt-2">Entrenamiento a Prueba Saber T&T y Pro</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <div class="glass-card rounded-3xl p-8">
+                    <h3 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                        <i data-lucide="book-open" class="w-8 h-8 text-amber-600"></i>
+                        Estrategias de Integración Curricular
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 p-4 bg-white rounded-xl">
+                            <div class="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="layers" class="w-5 h-5 text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-900">Cápsulas en Cursos Transversales</h4>
+                                <p class="text-sm text-slate-600">Integración de contenidos específicos en la malla curricular</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 bg-white rounded-xl">
+                            <div class="w-10 h-10 rounded-lg bg-amber-100 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="pen-tool" class="w-5 h-5 text-amber-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-900">Evaluación con Preguntas Tipo Saber</h4>
+                                <p class="text-sm text-slate-600">Formatos de respuesta alineados con ICFES en evaluaciones formativas y sumativas</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 bg-white rounded-xl">
+                            <div class="w-10 h-10 rounded-lg bg-purple-100 flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="database" class="w-5 h-5 text-purple-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-900">Bancos de Preguntas</h4>
+                                <p class="text-sm text-slate-600">Repositorio institucional de ítems validados</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-3xl p-8">
+                    <h3 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                        <i data-lucide="users" class="w-8 h-8 text-emerald-600"></i>
+                        Modalidades de Entrenamiento
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-200">
+                            <div class="flex items-center gap-2 mb-2">
+                                <i data-lucide="user-check" class="w-5 h-5 text-emerald-600"></i>
+                                <h4 class="font-semibold text-emerald-900">Talleres Grupales</h4>
+                            </div>
+                            <p class="text-sm text-emerald-700">Sesiones presenciales y virtuales de práctica intensiva</p>
+                        </div>
+                        <div class="p-4 bg-blue-50 rounded-xl border border-blue-200">
+                            <div class="flex items-center gap-2 mb-2">
+                                <i data-lucide="file-question" class="w-5 h-5 text-blue-600"></i>
+                                <h4 class="font-semibold text-blue-900">Cuestionarios</h4>
+                            </div>
+                            <p class="text-sm text-blue-700">Aplicación en todas las modalidades (presencial, virtual, distancia)</p>
+                        </div>
+                        <div class="p-4 bg-purple-50 rounded-xl border border-purple-200">
+                            <div class="flex items-center gap-2 mb-2">
+                                <i data-lucide="video" class="w-5 h-5 text-purple-600"></i>
+                                <h4 class="font-semibold text-purple-900">Encuentros Sincrónicos</h4>
+                            </div>
+                            <p class="text-sm text-purple-700">Modalidad virtual con interacción en tiempo real</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="glass-card rounded-2xl p-6 bg-gradient-to-r from-slate-50 to-gray-50 border-l-4 border-slate-600">
+                <div class="flex items-center gap-4">
+                    <i data-lucide="clipboard-check" class="w-10 h-10 text-slate-600"></i>
+                    <div>
+                        <h4 class="font-bold text-slate-900">Simulacros de Prueba Real</h4>
+                        <p class="text-slate-600">Implementación sujeta a disponibilidad presupuestal. Cobertura inicial: 10% con capacidad instalada.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 7: CAPACITACIÓN -->
+    <section class="slide flex-col items-center justify-center p-8" id="slide-6">
+        <div class="max-w-6xl w-full">
+            <div class="mb-10">
+                <span class="text-emerald-600 font-semibold tracking-wider text-sm uppercase">Eje 3</span>
+                <h2 class="text-4xl font-bold text-slate-900 mt-2">Capacitación y Actividades Extracurriculares</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass-card rounded-2xl p-6 hover:shadow-xl transition-all">
+                    <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4">
+                        <i data-lucide="award" class="w-6 h-6 text-blue-600"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">Talleres Certificables</h3>
+                    <p class="text-sm text-slate-600">CCC Presencial y Virtual</p>
+                    <div class="mt-4 pt-4 border-t border-slate-200">
+                        <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-1 rounded">Formación continua</span>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-6 hover:shadow-xl transition-all">
+                    <div class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center mb-4">
+                        <i data-lucide="calculator" class="w-6 h-6 text-amber-600"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">Club de Matemáticas</h3>
+                    <p class="text-sm text-slate-600">Solo modalidad presencial</p>
+                    <div class="mt-4 pt-4 border-t border-slate-200">
+                        <span class="text-xs font-semibold text-amber-600 bg-amber-50 px-2 py-1 rounded">Razonamiento cuantitativo</span>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-6 hover:shadow-xl transition-all">
+                    <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center mb-4">
+                        <i data-lucide="book" class="w-6 h-6 text-emerald-600"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">Club de Lectura</h3>
+                    <p class="text-sm text-slate-600">Comprensión y análisis textual</p>
+                    <div class="mt-4 pt-4 border-t border-slate-200">
+                        <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-1 rounded">Lectura crítica</span>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-2xl p-6 hover:shadow-xl transition-all">
+                    <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mb-4">
+                        <i data-lucide="chalkboard-teacher" class="w-6 h-6 text-purple-600"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">Tutorías CB y SH</h3>
+                    <p class="text-sm text-slate-600">Acompañamiento personalizado</p>
+                    <div class="mt-4 pt-4 border-t border-slate-200">
+                        <span class="text-xs font-semibold text-purple-600 bg-purple-50 px-2 py-1 rounded">Atención individual</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 glass-card rounded-2xl p-6 bg-blue-50 border border-blue-200">
+                <div class="flex items-center gap-4">
+                    <i data-lucide="megaphone" class="w-8 h-8 text-blue-600"></i>
+                    <div>
+                        <h4 class="font-bold text-blue-900">Comunicación y Difusión</h4>
+                        <p class="text-blue-700">Horarios y piezas informativas disponibles en canal general de Microsoft Teams</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 8: ACOMPAÑAMIENTO PEDAGÓGICO -->
+    <section class="slide flex-col items-center justify-center p-8" id="slide-7">
+        <div class="max-w-6xl w-full">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-slate-900 mb-4">Acompañamiento Pedagógico</h2>
+                <p class="text-xl text-slate-600">Fortalecimiento de la coherencia académica y liderazgo disciplinar</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <div class="glass-card rounded-3xl p-8 border-t-4 border-blue-600">
+                    <h3 class="text-2xl font-bold text-slate-900 mb-6">Objetivo</h3>
+                    <p class="text-lg text-slate-700 leading-relaxed mb-6">
+                        Fortalecer la <strong>coherencia académica</strong> a través del liderazgo disciplinar, promoviendo el acompañamiento pedagógico entre pares y la articulación curricular con el lineamiento pedagógico institucional y el <strong>modelo U-E</strong>, para aseguramiento de la calidad en los procesos de aprendizaje de los cursos CB y SH.
+                    </p>
+                    <div class="flex items-center gap-3 text-sm text-slate-500">
+                        <i data-lucide="map-pin" class="w-4 h-4"></i>
+                        <span>Eje Estratégico: Fortalecimiento de capacidades y excelencia institucional</span>
+                    </div>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="glass-card rounded-2xl p-6">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="p-2 bg-amber-100 rounded-lg">
+                                <i data-lucide="heart-handshake" class="w-6 h-6 text-amber-600"></i>
+                            </div>
+                            <h4 class="font-bold text-lg">Núcleos Temáticos SH</h4>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-slate-100 rounded-full text-sm text-slate-700">Comunicación y Ciudadanía</span>
+                            <span class="px-3 py-1 bg-slate-100 rounded-full text-sm text-slate-700">Relacionamiento Multicultural</span>
+                            <span class="px-3 py-1 bg-slate-100 rounded-full text-sm text-slate-700">Inteligencia Emocional y Laboral</span>
+                            <span class="px-3 py-1 bg-slate-100 rounded-full text-sm text-slate-700">Gestión del Valor Compartido</span>
+                            <span class="px-3 py-1 bg-slate-100 rounded-full text-sm text-slate-700">Cátedra Pensar</span>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card rounded-2xl p-6">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="p-2 bg-blue-100 rounded-lg">
+                                <i data-lucide="sigma" class="w-6 h-6 text-blue-600"></i>
+                            </div>
+                            <h4 class="font-bold text-lg">Áreas de Ciencias Básicas</h4>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-slate-100 rounded-full text-sm text-slate-700">Matemática Fundamental</span>
+                            <span class="px-3 py-1 bg-slate-100 rounded-full text-sm text-slate-700">Álgebra Lineal y Lógica</span>
+                            <span class="px-3 py-1 bg-slate-100 rounded-full text-sm text-slate-700">Cálculos</span>
+                            <span class="px-3 py-1 bg-slate-100 rounded-full text-sm text-slate-700">Estadísticas y Matemáticas Avanzadas</span>
+                            <span class="px-3 py-1 bg-slate-100 rounded-full text-sm text-slate-700">Físicas</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="glass-card rounded-2xl p-8 bg-gradient-to-r from-blue-900 to-slate-900 text-white">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <i data-lucide="shield-check" class="w-12 h-12 text-amber-400"></i>
+                        <div>
+                            <h3 class="text-2xl font-bold">Compromiso Institucional</h3>
+                            <p class="text-blue-200">Aseguramiento de la calidad en los procesos de aprendizaje</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-sm text-blue-300">Líderes</p>
+                        <p class="text-xl font-bold">CB y SH</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 8;
+        
+        function updateSlide() {
+            // Ocultar todas las slides
+            document.querySelectorAll('.slide').forEach((slide, index) => {
+                slide.classList.remove('active');
+            });
+            
+            // Mostrar slide actual
+            document.getElementById(`slide-${currentSlide}`).classList.add('active');
+            
+            // Actualizar navegación
+            document.querySelectorAll('.nav-dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+            
+            // Actualizar contador
+            document.getElementById('slide-counter').textContent = `${currentSlide + 1} / ${totalSlides}`;
+            
+            // Animar barras de progreso si estamos en slide 3
+            if (currentSlide === 2) {
+                setTimeout(() => {
+                    document.querySelectorAll('.progress-bar').forEach(bar => {
+                        bar.style.width = bar.style.width;
+                    });
+                }, 100);
+            }
+        }
+        
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+        
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+        
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlide();
+        }
+        
+        // Navegación con teclado
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                prevSlide();
+            }
+        });
+        
+        // Touch support
+        let touchStartX = 0;
+        let touchEndX = 0;
+        
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+        
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            if (touchStartX - touchEndX > 50) {
+                nextSlide();
+            } else if (touchEndX - touchStartX > 50) {
+                prevSlide();
+            }
+        });
+        
+        // Inicializar
+        lucide.createIcons();
+        updateSlide();
+    </script>
+</body>
+</html>
